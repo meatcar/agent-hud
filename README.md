@@ -74,10 +74,7 @@ Create `${XDG_CONFIG_HOME:-$HOME/.config}/agent-hud/config.toml`:
 
 ```toml
 [layout]
-lines = [
-  ["vcs", "model", "context"],
-  ["rate-limits", "clock"],
-]
+lines = [["vcs", "model", "context"], ["rate-limits", "clock"]]
 ```
 
 Each inner array is one output line. Set `AGENT_HUD_CONFIG` to use a different
@@ -91,15 +88,12 @@ Define a command and reference it from a layout line as `cmd:<id>`:
 
 ```toml
 [layout]
-lines = [
-  ["vcs", "model", "cmd:k8s"],
-  ["rate-limits", "clock"],
-]
+lines = [["vcs", "model", "cmd:k8s"], ["rate-limits", "clock"]]
 
 [commands.k8s]
-argv = [ "kubectl", "config", "current-context" ]
-timeoutMs = 3000   # optional, default 5000, 1..30000
-ttlSecs = 30       # optional, default 60, 1..86400
+argv = ["kubectl", "config", "current-context"]
+timeoutMs = 3000 # optional, default 5000, 1..30000
+ttlSecs = 30 # optional, default 60, 1..86400
 ```
 
 `argv` is a direct argument vector — there is no shell, so quoting and
