@@ -822,6 +822,6 @@ describe("renderCtxSegment — 200k marker", () => {
     const withM = renderCtxSegment({ used: 50, ...base, markerPct: 20 });
     expect(withM).not.toBe(renderCtxSegment({ used: 50, ...base }));
     expect(withM).toContain("│"); // Slim tick, not a full block
-    expect(withM).toContain("[31m"); // Red foreground on the fill background
+    expect(withM).toContain(RED.fg("│")); // Red foreground on the fill background
   });
 });
