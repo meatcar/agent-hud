@@ -4,8 +4,9 @@
   inputs = {
     # see docs at https://flake.parts/
     flake-parts.url = "github:hercules-ci/flake-parts";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    nix-templates.url = "github:meatcar/nix-templates/release-26.11";
+    nixpkgs.follows = "nix-templates/nixpkgs";
+    nixpkgs-unstable.follows = "nix-templates/nixpkgs-unstable";
     flake-root.url = "github:srid/flake-root"; # needed by treefmt-nix
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
